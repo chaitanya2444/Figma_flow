@@ -1,0 +1,45 @@
+
+flowchart LR
+    %% Unique Sidebar Architecture
+    
+    subgraph "Pages"
+        Patient_Dashboard["`Patient Dashboard Page`"]
+    Medical_Records["`Medical Records Page`"]
+    Appointments["`Appointments Page`"]
+    Analytics["`Analytics Page`"]
+    end
+    
+    subgraph "Components"
+        PatientCard["`PatientCard`"]
+    VitalChart["`VitalChart`"]
+    AppointmentList["`AppointmentList`"]
+    MedicalHistory["`MedicalHistory`"]
+    PrescriptionForm["`PrescriptionForm`"]
+    HealthMetrics["`HealthMetrics`"]
+    end
+    
+    subgraph "Next.js App Router"
+        LAYOUT["Layout Component"]
+        SIDEBAR["Sidebar Navigation"]
+        DYNAMIC["Dynamic Routes"]
+    end
+    
+    
+    
+    %% Data Management
+    subgraph "Data Tables"
+        TANSTACK["TanStack Table"]
+        SERVER_RENDER["Server-side Rendering"]
+    end
+    
+    
+    %% Connections
+    SIDEBAR --> Patient_Dashboard --> Medical_Records --> Appointments
+    LAYOUT --> SIDEBAR
+    DYNAMIC --> LAYOUT
+    
+    classDef pages fill:#E0E7FF,stroke:#6366F1,stroke-width:2px
+    classDef components fill:#F3E8FF,stroke:#8B5CF6,stroke-width:2px
+    
+    class Patient_Dashboard,Medical_Records,Appointments,Analytics,Settings pages
+    class PatientCard,VitalChart,AppointmentList,MedicalHistory,PrescriptionForm components

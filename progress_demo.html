@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Figma PDF Generator - Progress Demo</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 40px; background: #f8fafc; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .progress-container { margin: 20px 0; }
+        .progress-bar { width: 100%; height: 20px; background: #e5e7eb; border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #007AFF, #34C759); transition: width 0.3s ease; border-radius: 10px; }
+        .status { margin: 10px 0; color: #374151; font-weight: 500; }
+        .percentage { font-size: 24px; font-weight: bold; color: #007AFF; margin: 10px 0; }
+        button { background: #007AFF; color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-size: 16px; }
+        button:hover { background: #0056b3; }
+        button:disabled { background: #9ca3af; cursor: not-allowed; }
+        .demo-info { background: #f0f9ff; padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #007AFF; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Figma PDF Generator</h1>
+        <div class="demo-info">
+            <strong>Enhanced Features:</strong><br>
+            ✅ Dynamic diagrams based on actual Figma design analysis<br>
+            ✅ Real-time progress tracking (0-100%)<br>
+            ✅ Professional LLM-powered architecture diagrams<br>
+            ✅ Component-aware database schemas<br>
+        </div>
+        
+        <div class="progress-container">
+            <div class="percentage" id="percentage">0%</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            <div class="status" id="status">Ready to generate PDF</div>
+        </div>
+        
+        <button onclick="startDemo()" id="startBtn">Start PDF Generation Demo</button>
+        <button onclick="downloadPDF()" id="downloadBtn" style="display:none; margin-left: 10px;">Download PDF</button>
+    </div>
+
+    <script>
+        let currentProjectId = null;
+        
+        async function startDemo() {
+            const startBtn = document.getElementById('startBtn');
+            const downloadBtn = document.getElementById('downloadBtn');
+            
+            startBtn.disabled = true;
+            startBtn.textContent = 'Generating...';
+            downloadBtn.style.display = 'none';
+            
+            try {
+                // Create user
+                const userResponse = await fetch('http://localhost:8000/api/v1/users/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: 'Demo User',
+                        email: 'demo@example.com'
+                    })
+                });
+                const user = await userResponse.json();
+                
+                // Create project
+                const projectResponse = await fetch('http://localhost:8000/api/v1/projects/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        user_id: user.id,
+                        figma_link: 'https://www.figma.com/community/file/1026733583562048041/healthcare-dashboard',
+                        project_name: 'Demo Healthcare Dashboard'
+                    })
+                });
+                const project = await projectResponse.json();
+                currentProjectId = project.id;
+                
+                // Start processes
+                await fetch(`http://localhost:8000/api/v1/figma/parse/${currentProjectId}`, { method: 'POST' });
+                await fetch(`http://localhost:8000/api/v1/generate/flow/${currentProjectId}`, { method: 'POST' });
+                await fetch(`http://localhost:8000/api/v1/generate/pdf/${currentProjectId}`, { method: 'POST' });
+                
+                // Track progress
+                trackProgress();
+                
+            } catch (error) {
+                console.error('Error:', error);
+                updateProgress(0, 'Error occurred');
+                startBtn.disabled = false;
+                startBtn.textContent = 'Start PDF Generation Demo';
+            }
+        }
+        
+        async function trackProgress() {
+            const interval = setInterval(async () => {
+                try {
+                    const response = await fetch(`http://localhost:8000/api/v1/generate/${currentProjectId}/progress`);
+                    const progress = await response.json();
+                    
+                    updateProgress(progress.percentage || 0, progress.status || 'Processing...');
+                    
+                    if (progress.percentage >= 100) {
+                        clearInterval(interval);
+                        document.getElementById('startBtn').disabled = false;
+                        document.getElementById('startBtn').textContent = 'Generate Another PDF';
+                        document.getElementById('downloadBtn').style.display = 'inline-block';
+                    }
+                } catch (error) {
+                    console.error('Progress tracking error:', error);
+                }
+            }, 500);
+        }
+        
+        function updateProgress(percentage, status) {
+            document.getElementById('percentage').textContent = percentage + '%';
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('status').textContent = status;
+        }
+        
+        async function downloadPDF() {
+            if (currentProjectId) {
+                window.open(`http://localhost:8000/api/v1/projects/${currentProjectId}/download`, '_blank');
+            }
+        }
+    </script>
+</body>
+</html>

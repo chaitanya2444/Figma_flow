@@ -1,0 +1,51 @@
+
+graph TB
+    %% Figma-style Component Hierarchy
+    
+    subgraph "Design System"
+        TOKENS["`**Design Tokens**
+        Colors, Typography
+        Spacing, Shadows`"]
+        
+        ATOMS["`**Atoms**
+        Button, Input
+        Icon, Label`"]
+        
+        MOLECULES["`**Molecules**
+        Form Field
+        Search Box, Card`"]
+        
+        ORGANISMS["`**Organisms**
+        Header, Sidebar
+        Data Table, Form`"]
+        
+        TEMPLATES["`**Templates**
+        Page Layouts
+        Grid Systems`"]
+        
+        PAGES["`**Pages**
+        Dashboard, Settings
+        Profile, Reports`"]
+    end
+    
+    %% Hierarchy Flow
+    TOKENS --> ATOMS
+    ATOMS --> MOLECULES
+    MOLECULES --> ORGANISMS
+    ORGANISMS --> TEMPLATES
+    TEMPLATES --> PAGES
+    
+    %% Styling
+    classDef tokens fill:#FEF3C7,stroke:#F59E0B,stroke-width:2px
+    classDef atoms fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px
+    classDef molecules fill:#D1FAE5,stroke:#10B981,stroke-width:2px
+    classDef organisms fill:#E0E7FF,stroke:#6366F1,stroke-width:2px
+    classDef templates fill:#F3E8FF,stroke:#8B5CF6,stroke-width:2px
+    classDef pages fill:#FEE2E2,stroke:#EF4444,stroke-width:2px
+    
+    class TOKENS tokens
+    class ATOMS atoms
+    class MOLECULES molecules
+    class ORGANISMS organisms
+    class TEMPLATES templates
+    class PAGES pages

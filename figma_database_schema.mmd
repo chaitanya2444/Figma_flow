@@ -1,0 +1,97 @@
+
+erDiagram
+    %% Figma-style Database Schema for Healthcare Dashboard Pro
+    
+    %% Core User Management
+    USERS {
+        uuid id PK
+        varchar name
+        varchar email UK
+        varchar password_hash
+        timestamp created_at
+        timestamp updated_at
+        boolean is_active
+        varchar avatar_url
+    }
+    
+    %% Project Management
+    PROJECTS {
+        uuid id PK
+        uuid user_id FK
+        varchar project_name
+        text figma_link
+        enum status
+        json metadata
+        timestamp created_at
+        timestamp updated_at
+    }
+    
+    %% Design System Data
+    DESIGN_METADATA {
+        uuid id PK
+        uuid project_id FK
+        json colors
+        json typography
+        json components
+        json spacing
+        json layout
+        timestamp extracted_at
+    }
+    
+    %% Generated Content
+    GENERATED_DOCUMENTS {
+        uuid id PK
+        uuid project_id FK
+        text project_flow_text
+        json architecture_diagram
+        varchar pdf_path
+        json generation_metadata
+        timestamp generated_at
+    }
+    
+    %% User Sessions & Activity
+    USER_SESSIONS {
+        uuid id PK
+        uuid user_id FK
+        varchar session_token
+        json device_info
+        timestamp created_at
+        timestamp expires_at
+        boolean is_active
+    }
+    
+    %% API Usage Tracking
+    API_USAGE {
+        uuid id PK
+        uuid user_id FK
+        varchar endpoint
+        varchar method
+        json request_data
+        json response_data
+        integer status_code
+        timestamp created_at
+    }
+    
+    %% File Management
+    FILE_STORAGE {
+        uuid id PK
+        uuid project_id FK
+        varchar file_name
+        varchar file_path
+        varchar file_type
+        bigint file_size
+        varchar checksum
+        timestamp uploaded_at
+    }
+    
+    %% Relationships
+    USERS ||--o{ PROJECTS : "owns"
+    USERS ||--o{ USER_SESSIONS : "has"
+    USERS ||--o{ API_USAGE : "makes"
+    
+    PROJECTS ||--|| DESIGN_METADATA : "contains"
+    PROJECTS ||--|| GENERATED_DOCUMENTS : "produces"
+    PROJECTS ||--o{ FILE_STORAGE : "stores"
+    
+    %% Additional Relationships
+    GENERATED_DOCUMENTS ||--o{ FILE_STORAGE : "references"

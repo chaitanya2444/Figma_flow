@@ -1,0 +1,108 @@
+
+flowchart TD
+    %% Figma-style User Flow for Healthcare Dashboard Pro
+    
+    START(["`User Starts
+    Landing Page
+    First Impression`"])
+    
+    %% Authentication Flow
+    subgraph "Authentication"
+        LOGIN["`**Login/Register**
+        Email + Password
+        OAuth Options`"]
+        
+        VERIFY["`**Email Verification**
+        Confirmation Link
+        Account Activation`"]
+    end
+    
+    %% Main Dashboard
+    DASHBOARD["`Dashboard
+    Project Overview
+    Recent Activity
+    Quick Actions`"]
+    
+    %% Project Creation Flow
+    subgraph "Project Management"
+        CREATE["`**Create Project**
+        Project Name
+        Figma Link Input`"]
+        
+        VALIDATE["`**Validate Figma**
+        URL Verification
+        Access Check`"]
+        
+        PARSE["`**Parse Design**
+        Extract Components
+        Analyze Colors/Fonts`"]
+    end
+    
+    %% Generation Flow
+    subgraph "Content Generation"
+        GENERATE["`**Generate Architecture**
+        System Design
+        Component Mapping`"]
+        
+        REVIEW["`**Review & Edit**
+        Customize Output
+        Add Comments`"]
+        
+        EXPORT["`**Export PDF**
+        Download Document
+        Share Link`"]
+    end
+    
+    %% Settings & Profile
+    subgraph "User Management"
+        PROFILE["`**User Profile**
+        Personal Info
+        Preferences`"]
+        
+        SETTINGS["`**Settings**
+        Notifications
+        API Keys`"]
+        
+        HISTORY["`**Project History**
+        Past Projects
+        Analytics`"]
+    end
+    
+    %% Flow Connections
+    START --> LOGIN
+    LOGIN --> VERIFY
+    VERIFY --> DASHBOARD
+    
+    DASHBOARD --> CREATE
+    DASHBOARD --> PROFILE
+    DASHBOARD --> HISTORY
+    
+    CREATE --> VALIDATE
+    VALIDATE --> PARSE
+    PARSE --> GENERATE
+    
+    GENERATE --> REVIEW
+    REVIEW --> EXPORT
+    EXPORT --> DASHBOARD
+    
+    PROFILE --> SETTINGS
+    SETTINGS --> DASHBOARD
+    HISTORY --> DASHBOARD
+    
+    %% Error Flows
+    VALIDATE -.->|"Invalid URL"| CREATE
+    PARSE -.->|"Parse Failed"| CREATE
+    GENERATE -.->|"Retry"| PARSE
+    
+    %% Styling
+    classDef start fill:#E0F2FE,stroke:#0891B2,stroke-width:3px,color:#0E7490
+    classDef auth fill:#FDF2F8,stroke:#EC4899,stroke-width:2px,color:#BE185D
+    classDef main fill:#F0FDF4,stroke:#22C55E,stroke-width:2px,color:#15803D
+    classDef process fill:#FEF3C7,stroke:#F59E0B,stroke-width:2px,color:#D97706
+    classDef manage fill:#F3E8FF,stroke:#8B5CF6,stroke-width:2px,color:#7C3AED
+    
+    class START start
+    class LOGIN,VERIFY auth
+    class DASHBOARD main
+    class CREATE,VALIDATE,PARSE,GENERATE,REVIEW,EXPORT process
+    class PROFILE,SETTINGS,HISTORY manage

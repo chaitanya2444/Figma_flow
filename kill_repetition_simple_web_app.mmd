@@ -1,0 +1,27 @@
+
+graph TB
+    %% Unique Web Architecture
+    
+    subgraph "Frontend Pages"
+        Landing["Landing"] --> About["About"] --> Contact["Contact"] --> Blog["Blog"]
+    end
+    
+    subgraph "UI Components"
+        Header["Header"] --> Footer["Footer"] --> BlogCard["BlogCard"] --> ContactForm["ContactForm"] --> HeroSection["HeroSection"]
+    end
+    
+    
+    
+    subgraph "State Management"
+        STORE["Global Store"]
+        CONTEXT["React Context"]
+    end
+    
+    STORE --> Landing
+    CONTEXT --> STORE
+    
+    classDef pages fill:#D1FAE5,stroke:#10B981,stroke-width:2px
+    classDef components fill:#FEE2E2,stroke:#EF4444,stroke-width:2px
+    
+    class Landing,About,Contact,Blog pages
+    class Header,Footer,BlogCard,ContactForm,HeroSection components

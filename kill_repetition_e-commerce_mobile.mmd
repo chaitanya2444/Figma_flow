@@ -1,0 +1,27 @@
+
+flowchart TD
+    %% Unique Mobile Architecture
+    
+    subgraph "React Native + Expo"
+        EXPO["Expo Router"]
+        TABS["Bottom Tab Navigator"]
+        STACK["Stack Navigator"]
+    end
+    
+    subgraph "Tab Screens"
+        TAB_Home["Home"] --> TAB_Products["Products"] --> TAB_Cart["Cart"] --> TAB_Profile["Profile"]
+    end
+    
+    subgraph "Mobile Components"
+        COMP_ProductCard["ProductCard"] --> COMP_SearchBar["SearchBar"] --> COMP_CategoryFilter["CategoryFilter"] --> COMP_CartItem["CartItem"] --> COMP_CheckoutForm["CheckoutForm"] --> COMP_ReviewSection["ReviewSection"]
+    end
+    
+    EXPO --> TABS
+    TABS --> TAB_Home
+    STACK --> EXPO
+    
+    classDef mobile fill:#FEF3C7,stroke:#F59E0B,stroke-width:2px
+    classDef tabs fill:#E0E7FF,stroke:#6366F1,stroke-width:2px
+    
+    class EXPO,TABS,STACK mobile
+    class TAB_Home,TAB_Products,TAB_Cart,TAB_Profile tabs
